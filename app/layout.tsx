@@ -1,28 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import type { Metadata } from "next";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
-  title: "Ameen | Portfolio",
-  description: "Full stack developer portfolio",
+  title: "Ameen | App & Web Developer",
+  description: "Portfolio of Mohammed Ameen",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-neutral-950 text-neutral-100">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <body className="bg-[#fafafa] font-sans text-[#12172e]">
         <Navbar />
         {children}
       </body>
